@@ -7,17 +7,21 @@ By assigning the boxes to a variable, they will still be executed (box pops up) 
 ### Alert boxes 
 These boxes are just boxes with certain buttons that the user can click. They also have a title and message.  
 ``` javascript
-var ui = SpreadsheetApp.getUi();
+function test () {
+    var ui = SpreadsheetApp.getUi();
 
-var response = ui.alert(title, content,ui.ButtonSet.YES_NO_CANCEL)
-var response = ui.alert(title, content,ui.ButtonSet.YES_NO)
-var response = ui.alert(title, content,ui.ButtonSet.OK)
-var response = ui.alert(title, content,ui.ButtonSet.OK_CANCEL)
+    var response1 = ui.alert(title, content,ui.ButtonSet.YES_NO_CANCEL)
+    var response2 = ui.alert(title, content,ui.ButtonSet.YES_NO)
+    var response3 = ui.alert(title, content,ui.ButtonSet.OK)
+    var response4 = ui.alert(title, content,ui.ButtonSet.OK_CANCEL)
+};
 ```
 ``` javascript
 //Example
-var ui = SpreadsheetApp.getUi();
-var response = ui.alert("Final Check", "Are you sure that you want to run the script?", ui.ButtonSet.YES_NO)
+function test() {
+    var ui = SpreadsheetApp.getUi();
+    var response = ui.alert("Final Check", "Are you sure that you want to run the script?", ui.ButtonSet.YES_NO)
+};
 
 // Would make a box (see screenshot below). 
 ```
@@ -26,18 +30,22 @@ var response = ui.alert("Final Check", "Are you sure that you want to run the sc
 ### Message Boxes
 Message boxes are similar to alert boxes with the small change that they expect the user to input something such as a "name". 
 ``` javascript
-var ui = SpreadsheetApp.getUi();
+function test () {
+    var ui = SpreadsheetApp.getUi();
 
-var response = ui.prompt(title, content,ui.ButtonSet.YES_NO)
-var response = ui.prompt(title, content,ui.ButtonSet.YES_NO_CANCEL)
-var response = ui.prompt(title, content,ui.ButtonSet.OK)
-var response = ui.prompt(title, content,ui.ButtonSet.OK_CANCEL)
+    var response1 = ui.prompt(title, content,ui.ButtonSet.YES_NO)
+    var response2 = ui.prompt(title, content,ui.ButtonSet.YES_NO_CANCEL)
+    var response3 = ui.prompt(title, content,ui.ButtonSet.OK)
+    var response4 = ui.prompt(title, content,ui.ButtonSet.OK_CANCEL)
+};
 ```
 
 ``` javascript
 //Example
-var ui = SpreadsheetApp.getUi();
-var var response = ui.prompt("Name", "What is your name?", ui.ButtonSet.YES_NO)
+function test () {
+    var ui = SpreadsheetApp.getUi();
+    var var response = ui.prompt("Name", "What is your name?", ui.ButtonSet.YES_NO)
+};
 
 // Would make a box (see screenshot below). 
 ```
@@ -63,7 +71,7 @@ function message(title, content, type) {
 };
 ```
 
-### Get the last row
+# Get the last row
 This function finds the last non-empty row in a given range. If there are blank rows in the middle, it assumes that these are still part of the range. The output is the number of rows in the range and not necessarily the row number of the sheet! This can be very useful if you need to add information at the end of a range and need to ensure that you are not overwriting information. 
 
 ``` javascript
@@ -77,7 +85,7 @@ function getLastRowSpecial(sheet_name, reference){
       if(range[row][0] === "" && !blank){
       rowNum = row;
       blank = true;
-      }
+      } 
       else if(range[row][0] !== ""){
       blank = false;
       };
@@ -87,9 +95,17 @@ function getLastRowSpecial(sheet_name, reference){
 ```
 
 ``` javascript
-// Usage as follows below:
-var lastRow = getLastRowSpecial("Log","A2:A100");
+// Example 2. This uses the function above to paste the contents of "data" into "Sheet1" underneath the last row. 
+// Make sure that you have both functions in the same Google Apps Script or this won't work. 
+function test() {
+  var ss = SpreadsheetApp.getActive();
+  var sheet = ss.getSheetByName("Sheet1");
+  var data = [["Zhao",23,"Tokyo"]]
+  var row = getLastRowSpecial("Sheet1","A:A");
 
-//Would output 99. 
+  sheet.getRange(row + 1, 1, 1, 3).setValues(data);
+};
 ```
+![image](https://user-images.githubusercontent.com/49123781/208716883-70e1baa5-9932-4a8f-8676-f43e46150e49.png)
+
 
