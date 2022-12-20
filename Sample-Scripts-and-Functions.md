@@ -95,8 +95,8 @@ function getLastRowSpecial(sheet_name, reference){
 ```
 
 ``` javascript
-// Example 2. This uses the function above to paste the contents of "data" into "Sheet1" underneath the last row. 
-// Make sure that you have both functions in the same Google Apps Script or this won't work. 
+// Example
+// This uses the function above to paste the contents of "data" into "Sheet1" underneath the last row. Make sure that you have both functions in the same Google Apps Script or this won't work. 
 function test() {
   var ss = SpreadsheetApp.getActive();
   var sheet = ss.getSheetByName("Sheet1");
