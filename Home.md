@@ -1,6 +1,7 @@
-Welcome to the GoogleAppsScripts wiki!
+Welcome to the Google Apps Scripts wiki!
 
-## Table of Contents
+This is the documentation for Apps Scripts with some basics and also some more advanced features/mini functions. 
 
-- ### [Sample Scripts & Functions](https://github.com/NikRpk/GoogleAppsScripts/wiki/Sample-Scripts-and-Functions)
-  - #### [Get last row](https://github.com/NikRpk/GoogleAppsScripts/wiki/Sample-Scripts-and-Functions#get-the-last-row)
+Please review the sidebar on the right to see the different pages. 
+
+Enjoy!!!
