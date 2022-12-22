@@ -142,7 +142,11 @@ Loops are very useful and versatile as they allow a program to repeat the same a
 ### For loop
 A `for` loop is a loop that does a certain action for each item specified. A common example would be for each cell in a range, to format the cell. Also often combined with if conditions. 
 
-Imagine you have a long list of people with name, age, and location in a sheet. Then you want to highlight any row where the person is older than 50. You would first define the range that the function would look through. Then you start a `for` loop with three inputs: reaa counter that starts at 0, the maximum of the counter (otherwise the function will go on for ever), and how much the counter will inc
+Imagine you have a long list of people with name, age, and location in a sheet. Then you want to highlight any row where the person is older than 50. 
+1. You would first define the range that the function would look through. 
+2. Then you start a `for` loop with three inputs: a counter that starts at 0, the maximum of the counter (otherwise the function will go on for ever), and how much the counter will increase by each time the loop runs. 
+3. Then you can add an if condition that checks if the person is above 50. Here you already start using the counter as you want to check a certain row in your array (first square brackets) and then within that array, the second column (second set of square brackets). Remember that javascript starts counting at 0 and not 1 so the second column is 1 and not 2. 
+4. If the condition is met, we want to set the background colour of the cell to a bright green so that we can easily see it. Note that here we are manipulating the actual sheet/cells again and not the range itself which has no attributes such as colours. 
 
 ``` javascript
 function test() {
@@ -153,7 +157,6 @@ function test() {
   for (var i = 0; i < range.length; i ++) {
     if (range[i][1] > 50) {
       sheet.getRange(i+1, 1, 1, 3).setBackground("#96dc14");
-      Logger.log(i)
     }
   }
 };
