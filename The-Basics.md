@@ -53,13 +53,38 @@ function test() {
 ```
 ### Paste/set range
 To set the values of a range or cell, you can use the `setValue` or `setValues` command on a selected range (read above for the difference between Value and Values). You can use both cell references ("A2") or a cell address (2,1). Then set you values inside the brackets. This can be a custom array, something you copied from another range or a static value. 
+
+For a more advanced use if you don't know how big your array will be beforehand, you can also use the `length` method as an input. To get the width (columns), you need to access the first element (row) of the array and this is done by the square brackets and a 0 (counting in an array is started at 0 and not 1).
+ 
 ``` javascript
 function test() {
   var ss = SpreadsheetApp.getActive();
   var sheet = ss.getActiveSheet();
   var data = sheet.getRange("A2:B10").getValues();
 
+  // advanced 
   sheet.getRange("A4:C4").setValues(data);
+
+  var rows = data.length;
+  var columns = data[0].length;
+
+  sheet.getRange(4, 1, rows, columns)
+};
+```
+
+### Advanced arrays 
+We saw some examples of arrays above based on ranges but these are still basic and you can make your own (e.g. as an output of calculations) and these do not have to be the same size. Here you can use the `push` method to add something to the end of an array. 
+
+
+``` javascript
+function test() {
+  var ss = SpreadsheetApp.getActive();
+  var sheet = ss.getActiveSheet();
+  var data = [];
+  
+  data.push(["A","B","C"])
+  data.push(["D"])
+  // Would output [[A, B, C], [D]]
 };
 ```
 
@@ -73,19 +98,36 @@ function test() {
 };
 ```
 
+### Check box 
+This will pop up a small box asking the user a question and has a yes and a no button. The user input can then be used to execute code depending on the answer. See more examples [here](https://github.com/NikRpk/GoogleAppsScripts/wiki/Sample-Scripts-and-Functions#alert-boxes--message-boxes). 
+``` javascript
+function test() {
+  var ui = SpreadsheetApp.getUi();
+  alert = ui.alert("Check", "Are you sure you want to create the event?", SpreadsheetApp.getUi().ButtonSet.YES_NO);
+  if ( alert == ui.Button.YES) {
+    Logger.log("The user clicked yes")
+  }
+  else {
+    Logger.log("The user clicked no")
+  }
+};
+```
+
+### Clearing content, format, and validations
+These will clear the selected ranges of all content and set them back the original. Useful for clearing user input fields for example. 
 
 ``` javascript
 function test() {
   var ss = SpreadsheetApp.getActive();
   var sheet = ss.getActiveSheet();
+
+  sheet.getRange("A2:B10").clearContent();
+  sheet.getRange("A2:B10").clearFormat();
+  sheet.getRange("A2:B10").clearDataValidations();
 };
 ```
-``` javascript
-function test() {
-  var ss = SpreadsheetApp.getActive();
-  var sheet = ss.getActiveSheet();
-};
-```
+
+# Blocks
 ``` javascript
 function test() {
   var ss = SpreadsheetApp.getActive();
