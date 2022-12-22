@@ -88,7 +88,7 @@ function test() {
 };
 ```
 
-## Useful mini functions
+## Useful mini functions & features
 ### Current date and time 
 To get the current data and time, please use the `Utilities` class and and the `new Date()` function. You can then customise the format of date and time. Please google for more formatting options. 
 ``` javascript
@@ -124,6 +124,38 @@ function test() {
   sheet.getRange("A2:B10").clearContent();
   sheet.getRange("A2:B10").clearFormat();
   sheet.getRange("A2:B10").clearDataValidations();
+};
+```
+
+### Try and catch
+TO ADD
+``` javascript
+function test() {
+  var ss = SpreadsheetApp.getActive();
+  var sheet = ss.getActiveSheet();
+};
+```
+
+# Loops
+Loops are very useful and versatile as they allow a program to repeat the same action again and again for a predetermined length. This can be for each item in an array, each row, while a condition is true, etc. 
+
+### For loop
+A `for` loop is a loop that does a certain action for each item specified. A common example would be for each cell in a range, to format the cell. Also often combined with if conditions. 
+
+Imagine you have a long list of people with name, age, and location in a sheet. Then you want to highlight any row where the person is older than 50. You would first define the range that the function would look through. Then you start a `for` loop with three inputs: reaa counter that starts at 0, the maximum of the counter (otherwise the function will go on for ever), and how much the counter will inc
+
+``` javascript
+function test() {
+  var ss = SpreadsheetApp.getActive();
+  var sheet = ss.getActiveSheet();
+  var range = sheet.getRange("A1:C").getValues();
+  
+  for (var i = 0; i < range.length; i ++) {
+    if (range[i][1] > 50) {
+      sheet.getRange(i+1, 1, 1, 3).setBackground("#96dc14");
+      Logger.log(i)
+    }
+  }
 };
 ```
 
