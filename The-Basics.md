@@ -157,8 +157,8 @@ function test() {
   for (var i = 0; i < range.length; i ++) {
     if (range[i][1] > 50) {
       sheet.getRange(i+1, 1, 1, 3).setBackground("#96dc14");
-    }
-  }
+    };
+  };
 };
 ```
 
