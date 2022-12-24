@@ -43,8 +43,9 @@ function test () {
 ``` javascript
 //Example
 function test () {
-    var ui = SpreadsheetApp.getUi();
-    var response = ui.prompt("Name", "What is your name?", ui.ButtonSet.YES_NO)
+  var ui = SpreadsheetApp.getUi();
+  var message = ui.prompt("Name", "What is your name?", ui.ButtonSet.YES_NO)
+  var response = message.getResponseText();
 };
 
 // Would make a box (see screenshot below). 
