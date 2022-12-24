@@ -44,7 +44,7 @@ function test () {
 //Example
 function test () {
     var ui = SpreadsheetApp.getUi();
-    var var response = ui.prompt("Name", "What is your name?", ui.ButtonSet.YES_NO)
+    var response = ui.prompt("Name", "What is your name?", ui.ButtonSet.YES_NO)
 };
 
 // Would make a box (see screenshot below). 
