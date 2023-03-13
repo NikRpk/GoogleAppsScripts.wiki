@@ -77,17 +77,17 @@ This function finds the last non-empty row in a given range. If there are blank 
 It takes the `sheet_name` and the `range` you're looking through as inputs. 
 
 ``` javascript
-function getLastRowSpecial(sheet_name, range){
+function getLastRowSpecial(sheet_name, reference){
   var ss = SpreadsheetApp.getActive();
   var sheet = ss.getSheetByName(sheet_name);
-  var range_address = sheet.getRange(range).getValues();
+  var range = sheet.getRange(reference).getValues();
   var rowNum = 0;
   var blank = false;
-  for(var row = 0; row < range_address.length; row++){
+  for(var row = 0; row < range.length; row++){
       if(range[row][0] === "" && !blank){
       rowNum = row;
       blank = true;
-      } 
+      }
       else if(range[row][0] !== ""){
       blank = false;
       };
