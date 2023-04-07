@@ -169,3 +169,13 @@ function test() {
   var sheet = ss.getActiveSheet();
 };
 ```
+
+# Checks
+If you want to check if something is a date
+``` javascript
+function test() {
+  data[i] instanceof Date
+};
+
+// Returns true or false
+```
