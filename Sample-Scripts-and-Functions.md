@@ -138,5 +138,36 @@ function DateFromDate(date,units,number){
 };
 // See output below for adding 1 week to October 1st, 2022.  
 ```
+
+### Alert boxes 
+These boxes are just boxes with certain buttons that the user can click. They also have a `title` and `message`.  
+``` javascript
+function test () {
+    var ui = SpreadsheetApp.getUi();
+
+    var response1 = ui.alert(title, content,ui.ButtonSet.YES_NO_CANCEL)
+    var response2 = ui.alert(title, content,ui.ButtonSet.YES_NO)
+    var response3 = ui.alert(title, content,ui.ButtonSet.OK)
+    var response4 = ui.alert(title, content,ui.ButtonSet.OK_CANCEL)
+};
+```
+``` javascript
+//Example
+function test() {
+    var ui = SpreadsheetApp.getUi();
+    var response = ui.alert("Final Check", "Are you sure that you want to run the script?", ui.ButtonSet.YES_NO)
+};
+
+// Would make a box (see screenshot below). 
+```
+![image](https://user-images.githubusercontent.com/49123781/208710775-1a3b1195-2de8-4fd5-ba18-28487f157812.png)
+
+### Message Boxes
+Message boxes are similar to alert boxes with the small change that they expect the user to input something such as a `name`. 
+``` javascript
+function flatten(arrayOfArrays){
+  return [].concat.apply([], arrayOfArrays);
+};
+```
 ![image](https://user-images.githubusercontent.com/49123781/208720377-379c257a-9025-4fd4-b64b-e5710c1dcec0.png)
 
