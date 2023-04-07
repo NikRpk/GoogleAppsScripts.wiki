@@ -112,7 +112,7 @@ function test() {
 
 # Subtract date/time from date
 It can be difficult to deal with dates and times with coding in general and this little function might help you adding/subtracting from a datetime (just a date with a time as well). 
-It takes a `datetime` (can also be only a date), `units` (what units you want to be working with), and the `number` of units. 
+It takes a data Object (you can create a new one with `new Date()`), `units` (what units you want to be working with), and the `number` of units. 
 
 ``` javascript
 // Example
@@ -136,7 +136,9 @@ function dateFromDate(date,units,number){
   };
   return result
 };
-// See output below for adding 1 week to October 1st, 2022.  
+
+// Example - add one week to today's date
+dateFromDate(new Date(),"week",1)  
 ```
 
 # Flatten Arrays
@@ -145,8 +147,7 @@ When you have an array or arrays (2+ dimensional arrays), you sometimes want to 
 function flatten(arrayOfArrays){
   return [].concat.apply([], arrayOfArrays);
 };
-```
-``` javascript
+
 // Example 1 - only one level of nesting
 arrayOfArrays = [ [1], [2,3], [4], [5,6] ]
 flatten(arrayOfArrays) // returns: [1, 2, 3, 4, 5, 6]
