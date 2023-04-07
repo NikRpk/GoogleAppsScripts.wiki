@@ -72,7 +72,7 @@ function message(title, content, type) {
 };
 ```
 
-# Get the last row
+### Get the last row
 This function finds the last non-empty row in a given range. If there are blank rows in the middle, it assumes that these are still part of the range. The output is the number of rows in the range and not necessarily the row number of the sheet! This can be very useful if you need to add information at the end of a range and need to ensure that you are not overwriting information. 
 It takes the `sheet_name` and the `range` you're looking through as inputs. 
 
@@ -110,7 +110,7 @@ function test() {
 ```
 ![image](https://user-images.githubusercontent.com/49123781/208716883-70e1baa5-9932-4a8f-8676-f43e46150e49.png)
 
-# Subtract date/time from date
+### Subtract date/time from date
 It can be difficult to deal with dates and times with coding in general and this little function might help you adding/subtracting from a datetime (just a date with a time as well). 
 It takes a `datetime` (can also be only a date), `units` (what units you want to be working with), and the `number` of units. 
 
