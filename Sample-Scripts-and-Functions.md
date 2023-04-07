@@ -161,7 +161,6 @@ function test() {
 // Would make a box (see screenshot below). 
 ```
 ![image](https://user-images.githubusercontent.com/49123781/208710775-1a3b1195-2de8-4fd5-ba18-28487f157812.png)
-![image](https://user-images.githubusercontent.com/49123781/208720377-379c257a-9025-4fd4-b64b-e5710c1dcec0.png)
 
 ### Flatten Arrays
 When you have an array or arrays (2+ dimensional arrays), you sometimes want to flatten this out to a single dimension. 
@@ -169,7 +168,8 @@ When you have an array or arrays (2+ dimensional arrays), you sometimes want to 
 function flatten(arrayOfArrays){
   return [].concat.apply([], arrayOfArrays);
 };
-
+```
+``` javascript
 // Example 1 - only one level of nesting
 arrayOfArrays = [ [1], [2,3], [4], [5,6] ]
 flatten(arrayOfArrays) // returns: [1, 2, 3, 4, 5, 6]
