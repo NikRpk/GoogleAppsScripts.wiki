@@ -116,7 +116,7 @@ It takes a `datetime` (can also be only a date), `units` (what units you want to
 
 ``` javascript
 // Example
-function DateFromDate(date,units,number){
+function dateFromDate(date,units,number){
   switch (units) {
     case "week": 
       var result = new Date(date.getTime()+number*(7*24*3600*1000));
