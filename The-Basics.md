@@ -24,7 +24,7 @@ Please also familiarise yourself with the basics of Javascript such:
 ### General Hints
 1. Difference between variable and just writing a command directly. 
 
-## The basic building blocks
+# The basic building blocks
 ### Starting a script
 This is the basis of most functions that will interact with a spreadsheet. This tells the function that you want to work in the active spreadsheet and then which sheet you want to work in. Other options also include opening by ID or URL. 
 ``` javascript
@@ -97,7 +97,7 @@ function test() {
 };
 ```
 
-## Useful mini functions & features
+# Useful mini functions & features
 ### Current date and time 
 To get the current data and time, please use the `Utilities` class and and the `new Date()` function. You can then customise the format of date and time. Please google for more formatting options. 
 ``` javascript
