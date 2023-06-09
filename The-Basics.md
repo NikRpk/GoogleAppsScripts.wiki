@@ -7,7 +7,7 @@ If you need help, suggestions for improvements or want new features, please rais
 
 ***
 
-## Overview
+# Overview
 Here are some of the basics of Javascript in the Google Apps Script environment that will be useful for nearly all functions. 
 Each item here is to be seen as a small building block and not a whole function in of itself. There are many more functions and often variations of the tools listed below so please also read the official documentation [here](https://developers.google.com/apps-script/reference). 
 Please also familiarise yourself with the basics of Javascript such:
